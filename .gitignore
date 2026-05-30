@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+.wrangler/
+.open-next/
+.env
+.DS_Store
+*.log
+site/.gitignore

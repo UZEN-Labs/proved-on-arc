@@ -1,0 +1,8 @@
+name = "proved-on-arc-api"
+main = "index.ts"
+compatibility_date = "2026-05-30"
+
+[[d1_databases]]
+binding = "proved_db"
+database_name = "proved-db"
+database_id = "15fd0f80-5817-42ad-b8a2-fba4dc66f788"

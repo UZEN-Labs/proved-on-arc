@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Proved on Arc - Wallet Reputation Score</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#00a3ff",
+                      "inverse-primary": "#00629d",
+                      "on-background": "#e5e2e1",
+                      "on-tertiary-fixed-variant": "#4a2ea9",
+                      "secondary-container": "#00ffa3",
+                      "surface-container-low": "#1c1b1b",
+                      "surface-container-high": "#2a2a2a",
+                      "on-secondary-fixed-variant": "#005231",
+                      "on-tertiary-container": "#371396",
+                      "surface": "#131313",
+                      "on-surface": "#e5e2e1",
+                      "on-surface-variant": "#bec7d4",
+                      "tertiary-fixed": "#e6deff",
+                      "error": "#ffb4ab",
+                      "tertiary": "#cbbeff",
+                      "error-container": "#93000a",
+                      "surface-container-highest": "#353534",
+                      "on-secondary-container": "#007146",
+                      "primary-fixed-dim": "#98cbff",
+                      "secondary": "#f5fff5",
+                      "on-tertiary": "#320a93",
+                      "inverse-on-surface": "#313030",
+                      "surface-bright": "#393939",
+                      "on-primary": "#003354",
+                      "background": "#131313",
+                      "outline": "#88919d",
+                      "surface-container": "#201f1f",
+                      "surface-dim": "#131313",
+                      "tertiary-fixed-dim": "#cbbeff",
+                      "on-error-container": "#ffdad6",
+                      "on-error": "#690005",
+                      "on-primary-container": "#00375a",
+                      "on-primary-fixed": "#001d33",
+                      "on-secondary-fixed": "#002111",
+                      "primary": "#98cbff",
+                      "secondary-fixed-dim": "#00e290",
+                      "on-secondary": "#003920",
+                      "surface-container-lowest": "#0e0e0e",
+                      "primary-fixed": "#cfe5ff",
+                      "tertiary-container": "#a18cff",
+                      "outline-variant": "#3f4852",
+                      "surface-tint": "#98cbff",
+                      "inverse-surface": "#e5e2e1",
+                      "surface-variant": "#353534",
+                      "on-tertiary-fixed": "#1d0061",
+                      "secondary-fixed": "#52ffac",
+                      "on-primary-fixed-variant": "#004a77"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "48px",
+                      "xl": "64px",
+                      "base": "4px",
+                      "sm": "16px",
+                      "lg": "40px",
+                      "md": "24px",
+                      "xs": "8px",
+                      "gutter": "20px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Geist"
+                      ],
+                      "mono-data": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Geist"
+                      ],
+                      "headline-lg-mobile": [
+                              "Geist"
+                      ],
+                      "headline-lg": [
+                              "Geist"
+                      ],
+                      "mono-label": [
+                              "JetBrains Mono"
+                      ],
+                      "address-lg": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-xl": [
+                              "Geist"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "mono-data": [
+                              "13px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "mono-label": [
+                              "14px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "address-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #121212;
+            color: #e5e2e1;
+        }
+        .glass-panel {
+            background: rgba(30, 30, 30, 0.8);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-accent {
+            box-shadow: inset 0 0 20px rgba(0, 163, 255, 0.15);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body-md text-body-md">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 border-b border-outline-variant/10 backdrop-blur-md">
+<div class="flex justify-between items-center w-full px-sm md:px-margin-desktop max-w-1440 mx-auto py-sm">
+<div class="font-headline-lg font-bold text-on-surface dark:text-on-surface">
+                ArcScore
+            </div>
+<nav class="hidden md:flex gap-lg">
+<a class="text-primary dark:text-primary border-b-2 border-primary pb-1 font-mono-label text-mono-label hover:text-primary-container transition-colors opacity-80 transition-opacity duration-150" href="#">Scores</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-mono-label text-mono-label hover:text-primary-container transition-colors" href="#">Leaderboard</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-mono-label text-mono-label hover:text-primary-container transition-colors" href="#">Ecosystem</a>
+</nav>
+<div class="flex gap-sm text-primary dark:text-primary">
+<button class="hover:text-primary-container transition-colors p-2 rounded hover:bg-surface-container">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</button>
+<button class="hover:text-primary-container transition-colors p-2 rounded hover:bg-surface-container">
+<span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow pt-[80px]">
+<!-- Hero Section -->
+<section class="relative min-h-[614px] flex flex-col items-center justify-center px-sm md:px-margin-desktop py-xl overflow-hidden">
+<!-- Decorative background elements -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="z-10 text-center max-w-3xl w-full">
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-md">
+                    Proved on Arc
+                </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg">
+                    Discover the raw integrity of on-chain data. Enter an Arc address to generate a comprehensive Wallet Reputation Score based on technical execution and ecosystem participation.
+                </p>
+<!-- Lookup Bar -->
+<div class="relative max-w-2xl mx-auto w-full group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary-container/20 to-secondary-container/20 rounded-xl blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+<div class="relative flex items-center glass-panel rounded-xl p-xs">
+<span class="material-symbols-outlined text-outline ml-sm mr-xs" data-icon="search">search</span>
+<input class="w-full bg-transparent border-none text-on-surface font-mono-data text-mono-data focus:ring-0 placeholder-outline-variant h-12" placeholder="0x... Enter EVM Address" spellcheck="false" type="text"/>
+<button class="bg-primary-container hover:bg-inverse-primary text-[#000000] font-mono-label text-mono-label px-md h-12 rounded-lg transition-colors whitespace-nowrap">
+                            ANALYZE
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Global Stats -->
+<section class="px-sm md:px-margin-desktop py-lg max-w-1440 mx-auto w-full">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Stat Card 1 -->
+<div class="glass-panel p-md rounded-xl flex flex-col items-start glow-accent relative overflow-hidden">
+<div class="absolute top-0 right-0 p-sm opacity-10">
+<span class="material-symbols-outlined text-[64px]" data-icon="group">group</span>
+</div>
+<span class="text-on-surface-variant font-mono-data text-mono-data uppercase mb-sm">Total Wallets Scored</span>
+<span class="font-headline-lg text-headline-lg text-primary-container">1.24M</span>
+</div>
+<!-- Stat Card 2 -->
+<div class="glass-panel p-md rounded-xl flex flex-col items-start glow-accent relative overflow-hidden">
+<div class="absolute top-0 right-0 p-sm opacity-10">
+<span class="material-symbols-outlined text-[64px]" data-icon="moving">moving</span>
+</div>
+<span class="text-on-surface-variant font-mono-data text-mono-data uppercase mb-sm">Average Network Score</span>
+<span class="font-headline-lg text-headline-lg text-primary-container">742</span>
+</div>
+<!-- Stat Card 3 -->
+<div class="glass-panel p-md rounded-xl flex flex-col items-start glow-accent relative overflow-hidden">
+<div class="absolute top-0 right-0 p-sm opacity-10">
+<span class="material-symbols-outlined text-[64px]" data-icon="data_usage">data_usage</span>
+</div>
+<span class="text-on-surface-variant font-mono-data text-mono-data uppercase mb-sm">Transactions Scanned</span>
+<span class="font-headline-lg text-headline-lg text-primary-container">84.5M</span>
+</div>
+</div>
+</section>
+<!-- How it Works -->
+<section class="px-sm md:px-margin-desktop py-xl max-w-1440 mx-auto w-full">
+<div class="mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Protocol Architecture</h2>
+<p class="text-on-surface-variant font-body-md text-body-md max-w-2xl">The ArcScore algorithm synthesizes complex on-chain behavior into a unified reputation metric through three core vectors.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-md">
+<!-- Feature 1 -->
+<div class="glass-panel p-md rounded-xl border border-surface-container-highest hover:border-primary/30 transition-colors">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center mb-md border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary" data-icon="receipt_long">receipt_long</span>
+</div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface mb-sm">Transaction Volume &amp; Density</h3>
+<p class="text-on-surface-variant font-body-sm text-body-sm mb-md">Evaluates the historical consistency and frequency of network transactions. High-density organic activity establishes baseline trust.</p>
+<div class="w-full bg-surface-container-high h-1 mt-auto">
+<div class="bg-primary-container h-1 w-[80%]"></div>
+</div>
+<div class="flex justify-between mt-xs font-mono-data text-mono-data text-on-surface-variant text-[10px]">
+<span>Weight</span>
+<span>40%</span>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="glass-panel p-md rounded-xl border border-surface-container-highest hover:border-primary/30 transition-colors">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center mb-md border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+</div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface mb-sm">Contract Deployments</h3>
+<p class="text-on-surface-variant font-body-sm text-body-sm mb-md">Measures developer contribution through successful smart contract deployments, verifiable code, and subsequent contract interactions by other users.</p>
+<div class="w-full bg-surface-container-high h-1 mt-auto">
+<div class="bg-primary-container h-1 w-[45%]"></div>
+</div>
+<div class="flex justify-between mt-xs font-mono-data text-mono-data text-on-surface-variant text-[10px]">
+<span>Weight</span>
+<span>35%</span>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="glass-panel p-md rounded-xl border border-surface-container-highest hover:border-primary/30 transition-colors">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center mb-md border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary" data-icon="hub">hub</span>
+</div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface mb-sm">Unique Contract Interactions</h3>
+<p class="text-on-surface-variant font-body-sm text-body-sm mb-md">Analyzes the breadth of ecosystem engagement by tracking unique protocols, dApps, and distinct smart contracts interacted with over time.</p>
+<div class="w-full bg-surface-container-high h-1 mt-auto">
+<div class="bg-primary-container h-1 w-[60%]"></div>
+</div>
+<div class="flex justify-between mt-xs font-mono-data text-mono-data text-on-surface-variant text-[10px]">
+<span>Weight</span>
+<span>25%</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-md px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-sm bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/10 font-mono-data text-mono-data mt-xl">
+<div class="font-headline-lg text-on-surface">
+            © 2024 ArcScore Protocol
+        </div>
+<nav class="flex flex-wrap gap-md">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors Opacity shift on hover" href="#">Documentation</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors Opacity shift on hover" href="#">RPC Status</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors Opacity shift on hover" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors Opacity shift on hover" href="#">Terms</a>
+</nav>
+</footer>
+<script>
+        // Simple input validation visual effect
+        const input = document.querySelector('input[type="text"]');
+        const container = input.closest('.glass-panel');
+        const searchIcon = container.querySelector('[data-icon="search"]');
+
+        input.addEventListener('input', (e) => {
+            const val = e.target.value.trim();
+            if (val.startsWith('0x') && val.length > 10) {
+                container.style.borderColor = '#00a3ff';
+                searchIcon.textContent = 'check_circle';
+                searchIcon.classList.remove('text-outline');
+                searchIcon.classList.add('text-primary-container');
+            } else if (val.length > 0 && !val.startsWith('0x')) {
+                container.style.borderColor = '#ffb4ab';
+                searchIcon.textContent = 'error';
+                searchIcon.classList.remove('text-outline', 'text-primary-container');
+                searchIcon.classList.add('text-error');
+            } else {
+                container.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                searchIcon.textContent = 'search';
+                searchIcon.classList.remove('text-primary-container', 'text-error');
+                searchIcon.classList.add('text-outline');
+            }
+        });
+    </script>
+</body></html>
